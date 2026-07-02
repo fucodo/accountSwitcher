@@ -42,7 +42,7 @@ class ImpersonationController extends RestController
      * @param string $authenticationProviderName
      * @throws \Neos\Flow\Mvc\Exception\StopActionException
      */
-    public function switchAction(string $accountIdentifier, string $authenticationProviderName = 'DefaultProvider')
+    public function switchAction(string $accountIdentifier, string $authenticationProviderName = 'DefaultProvider'): void
     {
         $account = $this->accountRepository->findActiveByAccountIdentifierAndAuthenticationProviderName($accountIdentifier, $authenticationProviderName);
         if (!$account instanceof \Neos\Flow\Security\Account) {
@@ -55,7 +55,7 @@ class ImpersonationController extends RestController
     /**
      * @Flow\SkipCsrfProtection
      */
-    public function resetAction()
+    public function resetAction(): void
     {
         $this->impersonationService->reset();
         $this->view->assign('value', ['status' => 'success']);
@@ -65,7 +65,7 @@ class ImpersonationController extends RestController
      * @Flow\SkipCsrfProtection
      * @return void
      */
-    public function currentAccountAction()
+    public function currentAccountAction(): void
     {
         $this->view->assign('value', [
             'securityContext' => $this->securityContext->getAccount()?->getAccountIdentifier() ?? '',

@@ -1,0 +1,7 @@
+-
+  name: 'fucodo.accountSwitcher :: API'
+  uriPattern: 'api/v1/fucodo/accountswitcher/{@action}'
+  defaults:
+    '@package':    'fucodo.accountSwitcher'
+    '@controller': 'Impersonation'
+    '@format':     'json'

@@ -1,0 +1,90 @@
+openapi: 3.0.3
+info:
+  title: Fucodo Account Switcher API
+  description: API for impersonating other accounts and managing the impersonation session.
+  version: 1.0.0
+servers:
+  - url: /api/v1/fucodo/accountswitcher
+    description: Base path for account switcher actions
+
+paths:
+  /currentAccount:
+    get:
+      summary: Get current impersonation status
+      description: Returns the account identifier of the logged-in user and the impersonated account (if any).
+      operationId: currentAccount
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  securityContext:
+                    type: string
+                    description: The currently authenticated account identifier.
+                  impersonationService:
+                    type: string
+                    description: The account identifier of the impersonated account, if any.
+                example:
+                  securityContext: "admin"
+                  impersonationService: "user123"
+
+  /switch:
+    post:
+      summary: Switch to a different account
+      description: Impersonates a different account based on the identifier and provider.
+      operationId: switchAccount
+      parameters:
+        - name: accountIdentifier
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The identifier of the account to switch to.
+        - name: authenticationProviderName
+          in: query
+          required: false
+          schema:
+            type: string
+            default: DefaultProvider
+          description: The name of the authentication provider.
+      responses:
+        '200':
+          description: Successfully switched account
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+        '404':
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Account not found
+
+  /reset:
+    post:
+      summary: Reset impersonation
+      description: Ends the current impersonation session and returns to the original account.
+      operationId: resetImpersonation
+      responses:
+        '200':
+          description: Successfully reset impersonation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success

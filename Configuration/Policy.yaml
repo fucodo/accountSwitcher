@@ -1,0 +1,24 @@
+privilegeTargets:
+
+  'Neos\Flow\Security\Authorization\Privilege\Method\MethodPrivilege':
+
+    'fucodo.accountSwitcher:Impersonation.AccessController':
+      matcher: 'method(fucodo\accountSwitcher\Controller\ImpersonationController->.*Action())'
+
+    'fucodo.accountSwitcher:Impersonation.Reset':
+      matcher: 'method(fucodo\accountSwitcher\Controller\ImpersonationController->(initializeAction|resetAction)())'
+
+roles:
+
+  'Neos.Flow:AuthenticatedUser':
+    privileges:
+      -
+        privilegeTarget: 'fucodo.accountSwitcher:Impersonation.Reset'
+        permission: GRANT
+
+  'fucodo.accountSwitcher:Impersonator':
+    abstract: true
+    privileges:
+      -
+        privilegeTarget: 'fucodo.accountSwitcher:Impersonation.AccessController'
+        permission: GRANT

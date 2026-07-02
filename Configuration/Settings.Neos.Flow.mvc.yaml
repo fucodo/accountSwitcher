@@ -1,0 +1,6 @@
+Neos:
+  Flow:
+    mvc:
+      routes:
+        'fucodo.accountSwitcher':
+          position: 'before Neos.Flow'
